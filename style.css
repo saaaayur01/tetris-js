@@ -1,11 +1,33 @@
 body {
   background: #111;
+  color: #eee;
+  font-family: system-ui, sans-serif;
   display: flex;
   justify-content: center;
   padding-top: 20px;
 }
 
+.game {
+  display: flex;
+  gap: 24px;
+}
+
 canvas {
   border: 2px solid #555;
   background: #000;
+}
+
+.panel h1 {
+  margin-top: 0;
+  letter-spacing: 4px;
+}
+
+.panel p {
+  margin: 8px 0;
+}
+
+.help {
+  margin-top: 32px;
+  color: #999;
+  font-size: 14px;
 }

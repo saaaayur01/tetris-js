@@ -6,7 +6,22 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="board" width="300" height="600"></canvas>
+  <div class="game">
+    <canvas id="board" width="300" height="600"></canvas>
+    <div class="panel">
+      <h1>TETRIS</h1>
+      <p>Score: <span id="score">0</span></p>
+      <p>Lines: <span id="lines">0</span></p>
+      <p>Level: <span id="level">1</span></p>
+      <div class="help">
+        <p>← → move</p>
+        <p>↓ soft drop</p>
+        <p>↑ rotate</p>
+        <p>Space hard drop</p>
+        <p>Enter restart</p>
+      </div>
+    </div>
+  </div>
   <script src="game.js"></script>
 </body>
 </html>

@@ -65,4 +65,47 @@ function draw() {
   drawPiece();
 }
 
+// Would the piece collide if moved by (offsetX, offsetY)?
+// "shape" lets us test a rotated shape later without changing the piece.
+function collides(p, offsetX = 0, offsetY = 0, shape = p.shape) {
+  for (let y = 0; y < shape.length; y++) {
+    for (let x = 0; x < shape[y].length; x++) {
+      if (!shape[y][x]) continue; // empty cell of the piece, skip
+
+      const newX = p.x + x + offsetX;
+      const newY = p.y + y + offsetY;
+
+      // Outside left wall, right wall, or below the floor
+      if (newX < 0 || newX >= COLS || newY >= ROWS) return true;
+
+      // Overlapping a block that is already on the board
+      if (newY >= 0 && board[newY][newX]) return true;
+    }
+  }
+  return false;
+}
+
+function move(dx) {
+  if (!collides(piece, dx, 0)) {
+    piece.x += dx;
+    draw();
+  }
+}
+
+function softDrop() {
+  if (!collides(piece, 0, 1)) {
+    piece.y += 1;
+    draw();
+  }
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") move(-1);
+  else if (event.key === "ArrowRight") move(1);
+  else if (event.key === "ArrowDown") softDrop();
+  else return; // ignore every other key
+
+  event.preventDefault(); // stop arrow keys from scrolling the page
+});
+
 draw();

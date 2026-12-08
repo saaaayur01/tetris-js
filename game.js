@@ -92,20 +92,49 @@ function move(dx) {
   }
 }
 
-function softDrop() {
+// Copy the piece's squares into the board so they stay there
+function lock() {
+  piece.shape.forEach((row, dy) => {
+    row.forEach((value, dx) => {
+      if (value && piece.y + dy >= 0) {
+        board[piece.y + dy][piece.x + dx] = piece.color;
+      }
+    });
+  });
+}
+
+let dropCounter = 0;
+const dropInterval = 1000; // milliseconds between automatic drops
+let lastTime = 0;
+
+function drop() {
   if (!collides(piece, 0, 1)) {
     piece.y += 1;
-    draw();
+  } else {
+    lock();
+    piece = randomPiece();
   }
+  dropCounter = 0;
 }
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") move(-1);
   else if (event.key === "ArrowRight") move(1);
-  else if (event.key === "ArrowDown") softDrop();
-  else return; // ignore every other key
+  else if (event.key === "ArrowDown") drop();
+  else return;
 
-  event.preventDefault(); // stop arrow keys from scrolling the page
+  event.preventDefault();
 });
 
-draw();
+function update(time = 0) {
+  const delta = time - lastTime; // ms since the previous frame
+  lastTime = time;
+
+  dropCounter += delta;
+  if (dropCounter > dropInterval) drop();
+
+  draw();
+  requestAnimationFrame(update);
+}
+
+update();

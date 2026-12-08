@@ -2,7 +2,7 @@
 
 A simple Tetris game built with plain HTML, CSS and JavaScript. No frameworks, no build step.
 
-**Play it:** https://YOUR-USERNAME.github.io/tetris-js/
+**Play it:** https://saaaayur01.github.io/tetris-js/
 
 ## Features
 

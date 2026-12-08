@@ -1,2 +1,2 @@
-# tetris.js
-This will be a basic tetris game 
+# tetris-js
+A simple Tetris game in plain Javascript
